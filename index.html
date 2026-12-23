@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agustín Renzi — Desarrollador & analista de sistemas</title>
+<style>
+  :root{--maxw:1120px;font-synthesis:none}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#46101c;color:#f3e7e2}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px;width:100%}
+
+  .theme{background:var(--bg);color:var(--fg)}
+  .t-burgundy{--bg:#46101c;--fg:#f4e8e3;--accent:#e68a9e;--muted:#cfa6ad;--line:#ffffff1a}
+  .t-bitti{--bg:#0b1d33;--fg:#eaf2fb;--accent:#8acc2c;--muted:#94aecb;--line:#ffffff1a}
+  .t-giulietta{--bg:#f3ece1;--fg:#4a1024;--accent:#a65f6b;--muted:#8d6f69;--line:#4a102418}
+  .t-renflex{--bg:#0a0d0c;--fg:#f0f3f1;--accent:#30d158;--muted:#9aa8a0;--line:#ffffff16}
+
+  nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(10px);background:#46101ccc;border-bottom:1px solid #ffffff1a;transition:background .5s}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-weight:700;letter-spacing:-.02em;color:#fff}
+  .brand span{color:#e68a9e}
+  .nav-links{display:flex;gap:24px;align-items:center}
+  .nav-links a{color:#ffffffbb;font-size:.92rem;transition:color .2s}
+  .nav-links a:hover{color:#fff}
+  .lang{border:1px solid #ffffff38;background:transparent;color:#fff;font:inherit;font-size:.8rem;padding:6px 12px;border-radius:999px;cursor:pointer;transition:all .2s;letter-spacing:.03em}
+  .lang:hover{border-color:#fff}
+  @media(max-width:640px){.nav-links a{display:none}}
+
+  header{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-12%;top:-12%;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,#e68a9e22,transparent 60%);pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#e68a9e;font-size:.8rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;margin-bottom:24px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 12px #30d158}
+  h1{font-size:clamp(3rem,10vw,6.4rem);line-height:.95;letter-spacing:-.04em;font-weight:800;margin-bottom:22px}
+  .lead{font-size:clamp(1.1rem,2.4vw,1.4rem);color:#e9cdd3;max-width:640px;margin-bottom:34px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+  .hero-photo{justify-self:center}
+  .hero-photo img{width:min(340px,72vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid #ffffff22;box-shadow:0 34px 80px -30px #000}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:.95rem;transition:transform .15s,box-shadow .2s,border-color .2s,opacity .2s;border:1px solid transparent}
+  .btn-primary{background:#e68a9e;color:#3a0c14;box-shadow:0 10px 34px -10px #e68a9e}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border-color:currentColor;opacity:.9}
+  .btn-ghost:hover{transform:translateY(-2px);opacity:1}
+
+  section{padding:88px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:40px}
+  .sec-num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+  h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;font-weight:800}
+  .about p{color:var(--muted);font-size:1.16rem;max-width:740px;margin-bottom:16px}
+  .about strong{color:var(--fg);font-weight:600}
+
+  /* PROJECT */
+  .project{min-height:100vh;display:flex;align-items:center}
+  .p-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  @media(max-width:860px){.p-grid{grid-template-columns:1fr;gap:34px}}
+  .p-kicker{font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+  .p-tag{font-size:.7rem;padding:4px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);letter-spacing:.04em}
+  .p-name{font-size:clamp(2.6rem,8vw,5.4rem);line-height:.92;letter-spacing:-.04em;font-weight:900;margin-bottom:8px}
+  .p-sub{font-size:clamp(1.05rem,2.2vw,1.4rem);font-weight:600;margin-bottom:20px;opacity:.92}
+  .p-desc{color:var(--muted);font-size:1.06rem;max-width:560px;margin-bottom:24px}
+  .p-stack{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+  .chip{font-size:.8rem;color:var(--fg);border:1px solid var(--line);padding:6px 12px;border-radius:9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#ffffff0c}
+  .t-giulietta .chip{background:#4a10240a}
+  .p-links{display:flex;gap:20px;flex-wrap:wrap;font-weight:600}
+  .p-links a{color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+  .p-links a:hover{text-decoration:underline}
+  .p-links .plain{color:var(--muted);font-weight:500}
+  .p-links .plain a{color:var(--fg)}
+
+  /* browser preview */
+  .browser{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 34px 80px -34px #000;background:#0c0c0c}
+  .browser .bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#ffffff12}
+  .dots{display:flex;gap:7px}
+  .dots i{width:11px;height:11px;border-radius:50%;background:#ffffff30;display:block}
+  .urlbar{margin-left:12px;font-size:.74rem;color:#ffffff99;background:#ffffff14;padding:4px 14px;border-radius:999px;font-family:ui-monospace,Menlo,monospace}
+  .screen{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:36px;position:relative;overflow:hidden}
+  .screen img{position:relative;z-index:1}
+  .screen-bitti{background:radial-gradient(120% 120% at 50% 20%,#15395d,#0a1a2e)}
+  .screen-bitti img{width:120px;height:120px;filter:drop-shadow(0 12px 30px #0006)}
+  .screen-giulietta{background:#4a1024}
+  .screen-giulietta img{width:74%}
+  .screen-renflex{background:radial-gradient(120% 120% at 50% 20%,#15241b,#070a08)}
+  .screen-renflex img{width:118px;height:118px;filter:drop-shadow(0 10px 26px #30d15833)}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .skill-group{background:#ffffff0c;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .skill-group h4{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .skill-group ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .skill-group li{font-size:.88rem;background:#ffffff10;border:1px solid var(--line);padding:6px 11px;border-radius:8px}
+
+  .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .hl{background:#ffffff0c;border:1px solid var(--line);border-radius:16px;padding:24px}
+  .hl h4{font-size:1.05rem;margin-bottom:8px;color:var(--accent)}
+  .hl p{color:var(--muted);font-size:.94rem}
+
+  .contact{text-align:center;padding:110px 0}
+  .contact h2{margin-bottom:16px}
+  .contact p{color:var(--muted);max-width:480px;margin:0 auto 30px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid #ffffff1a;padding:28px 0;text-align:center;color:#cfa6ad;font-size:.85rem}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Agustín <span>Renzi</span></div>
+    <div class="nav-links">
+      <a href="#about" data-es="Sobre mí" data-en="About">Sobre mí</a>
+      <a href="#bitti" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a href="#skills" data-es="Skills" data-en="Skills">Skills</a>
+      <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
+      <button class="lang" id="langBtn">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="theme t-burgundy">
+  <div class="wrap">
+    <span class="eyebrow reveal"><span class="dot"></span><span data-es="Desarrollador & analista de sistemas" data-en="Developer & systems analyst">Desarrollador & analista de sistemas</span></span>
+    <h1 class="reveal">Agustín<br>Renzi</h1>
+    <p class="lead reveal" data-es="Me obsesiona entender el problema y construir la solución. Analizo, modelo y programo — y aprendo algo nuevo todos los días." data-en="I'm obsessed with understanding the problem and building the solution. I analyze, model and code — and learn something new every day.">Me obsesiona entender el problema y construir la solución. Analizo, modelo y programo — y aprendo algo nuevo todos los días.</p>
+    <div class="cta reveal">
+      <a class="btn btn-primary" href="#bitti" data-es="Ver proyectos" data-en="See projects">Ver proyectos</a>
+      <a class="btn btn-ghost" href="mailto:agustingabrielrenzi@gmail.com" data-es="Contactame" data-en="Get in touch">Contactame</a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="about theme t-burgundy">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2 data-es="Sobre mí" data-en="About">Sobre mí</h2></div>
+    <p class="reveal" data-es="Soy estudiante avanzado de Ingeniería en Sistemas de Información en la UTN Rosario (4° año) y Analista Universitario de Sistemas. Me enfoco al 100% en lo que hago." data-en="I'm a senior Information Systems Engineering student at UTN Rosario (4th year) and a University Systems Analyst. I focus 100% on what I do.">Soy estudiante avanzado de Ingeniería en Sistemas de Información en la UTN Rosario (4° año) y Analista Universitario de Sistemas. Me enfoco al 100% en lo que hago.</p>
+    <p class="reveal" data-es="Me gusta hablar con quien va a usar el producto, entender el negocio, modelar la lógica y escribir el código. Me importa el <strong>por qué</strong> de cada decisión técnica. Uso Claude Code todos los días para construir más rápido." data-en="I like talking to whoever will use the product, understanding the business, modeling the logic and writing the code. I care about the <strong>why</strong> behind each technical decision. I use Claude Code every day to build faster.">Me gusta hablar con quien va a usar el producto, entender el negocio, modelar la lógica y escribir el código. Me importa el <strong>por qué</strong> de cada decisión técnica. Uso Claude Code todos los días para construir más rápido.</p>
+  </div>
+</section>
+
+<!-- BITTI -->
+<section id="bitti" class="project theme t-bitti">
+  <div class="wrap p-grid">
+    <div class="p-info">
+      <div class="p-kicker reveal"><span data-es="Proyecto 01" data-en="Project 01">Proyecto 01</span><span class="p-tag" data-es="En equipo" data-en="Team">En equipo</span></div>
+      <div class="p-name reveal">BITTI</div>
+      <div class="p-sub reveal" data-es="Agricultura y ganadería de precisión" data-en="Precision farming & livestock">Agricultura y ganadería de precisión</div>
+      <p class="p-desc reveal" data-es="Un ecosistema para controlar el campo sin estar en el campo: gestión de campañas y lotes, un mapa con tus campos y alertas, hardware propio (humedad del suelo y collar con cerca virtual) y un asistente con IA. Trabajo en el análisis, el modelado y el backend." data-en="An ecosystem to run the field without being there: campaign and plot management, a map of your fields with alerts, custom hardware (soil moisture and a virtual-fence collar) and an AI assistant. I work on analysis, modeling and the backend.">Un ecosistema para controlar el campo sin estar en el campo: gestión de campañas y lotes, un mapa con tus campos y alertas, hardware propio (humedad del suelo y collar con cerca virtual) y un asistente con IA. Trabajo en el análisis, el modelado y el backend.</p>
+      <div class="p-stack reveal"><span class="chip">MikroORM</span><span class="chip">Zod</span><span class="chip">Node.js</span><span class="chip">React</span></div>
+      <div class="p-links reveal">
+        <span class="plain" data-es="Proyecto de a tres con" data-en="A three-person project with">Proyecto de a tres con</span>
+        <a href="https://github.com/lukalombardi" target="_blank" rel="noopener">Luca</a>
+        <a href="https://github.com/petazzijuann" target="_blank" rel="noopener">Petazzi</a>
+      </div>
+    </div>
+    <div class="p-preview reveal">
+      <div class="browser">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="urlbar">bitti.app</div></div>
+        <div class="screen screen-bitti"><img src="assets/bitti.svg" alt="BITTI"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIULIETTA -->
+<section id="giulietta" class="project theme t-giulietta">
+  <div class="wrap p-grid">
+    <div class="p-info">
+      <div class="p-kicker reveal"><span data-es="Proyecto 02" data-en="Project 02">Proyecto 02</span><span class="p-tag" data-es="Individual" data-en="Solo">Individual</span></div>
+      <div class="p-name reveal">Giulietta</div>
+      <div class="p-sub reveal" data-es="Marca de carteras" data-en="Handbag brand">Marca de carteras</div>
+      <p class="p-desc reveal" data-es="Landing y panel de administración para una marca de carteras, con foco en la identidad visual y la gestión de la tienda: productos, stock y ventas." data-en="Landing page and admin panel for a handbag brand, focused on visual identity and store management: products, stock and sales.">Landing y panel de administración para una marca de carteras, con foco en la identidad visual y la gestión de la tienda: productos, stock y ventas.</p>
+      <div class="p-stack reveal"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">API REST</span></div>
+      <div class="p-links reveal"><a href="https://github.com/AgusRenzi/Giullietta_portfolio" target="_blank" rel="noopener" data-es="Ver código →" data-en="View code →">Ver código →</a></div>
+    </div>
+    <div class="p-preview reveal">
+      <div class="browser">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="urlbar">giulietta</div></div>
+        <div class="screen screen-giulietta"><img src="assets/giulietta.svg" alt="Giulietta"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RENFLEX -->
+<section id="renflex" class="project theme t-renflex">
+  <div class="wrap p-grid">
+    <div class="p-info">
+      <div class="p-kicker reveal"><span data-es="Proyecto 03" data-en="Project 03">Proyecto 03</span><span class="p-tag">Full-stack</span></div>
+      <div class="p-name reveal">Renflex</div>
+      <div class="p-sub reveal" data-es="E-commerce de celulares" data-en="Phone e-commerce">E-commerce de celulares</div>
+      <p class="p-desc reveal" data-es="Tienda web de celulares nuevos y usados, hecha por mí de punta a punta. Tiene un cotizador en vivo (el cliente carga su equipo y ve cuánto pagaría) y un panel de administración para gestionar stock, precios y ventas." data-en="A web store for new and used phones, built entirely by me. It has a live quote tool (customers enter their device and see what they'd pay) and an admin panel to manage stock, prices and sales.">Tienda web de celulares nuevos y usados, hecha por mí de punta a punta. Tiene un cotizador en vivo (el cliente carga su equipo y ve cuánto pagaría) y un panel de administración para gestionar stock, precios y ventas.</p>
+      <div class="p-stack reveal"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Prisma</span><span class="chip">Zod</span><span class="chip">JWT</span></div>
+      <div class="p-links reveal"><a href="https://github.com/AgusRenzi/renflex_portfolio" target="_blank" rel="noopener" data-es="Ver código →" data-en="View code →">Ver código →</a></div>
+    </div>
+    <div class="p-preview reveal">
+      <div class="browser">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="urlbar">renflex</div></div>
+        <div class="screen screen-renflex"><img src="assets/renflex.svg" alt="Renflex"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="theme t-burgundy">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2 data-es="Con qué trabajo" data-en="What I work with">Con qué trabajo</h2></div>
+    <div class="skills">
+      <div class="skill-group reveal"><h4 data-es="Lenguajes" data-en="Languages">Lenguajes</h4><ul><li>JavaScript</li><li>Python</li><li>SQL</li><li>C</li></ul></div>
+      <div class="skill-group reveal"><h4>Frontend</h4><ul><li>React</li><li>Vite</li><li>HTML</li><li>CSS</li></ul></div>
+      <div class="skill-group reveal"><h4>Backend</h4><ul><li>Node.js</li><li>Express</li><li>Prisma</li><li>MikroORM</li><li>Zod</li><li>API REST</li><li>JWT</li></ul></div>
+      <div class="skill-group reveal"><h4 data-es="Análisis y herramientas" data-en="Analysis & tools">Análisis y herramientas</h4><ul><li data-es="Relevamiento" data-en="Requirements">Relevamiento</li><li data-es="Casos de uso" data-en="Use cases">Casos de uso</li><li data-es="Modelado de datos" data-en="Data modeling">Modelado de datos</li><li>Git</li><li>Claude Code</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="more" class="theme t-burgundy" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2 data-es="Además" data-en="Also">Además</h2></div>
+    <div class="highlights">
+      <div class="hl reveal"><h4 data-es="Programación competitiva" data-en="Competitive programming">Programación competitiva</h4><p data-es="Participé en el Torneo Argentino de Programación (TAP), resolviendo problemas de algoritmos contra reloj." data-en="I took part in the Argentine Programming Tournament (TAP), solving algorithm problems against the clock.">Participé en el Torneo Argentino de Programación (TAP), resolviendo problemas de algoritmos contra reloj.</p></div>
+      <div class="hl reveal"><h4 data-es="Liderazgo" data-en="Leadership">Liderazgo</h4><p data-es="Fui uno de los líderes del grupo cooperativista juvenil de la Cooperativa Agraria de Máximo Paz." data-en="I was one of the leaders of the youth cooperative group at Cooperativa Agraria de Máximo Paz.">Fui uno de los líderes del grupo cooperativista juvenil de la Cooperativa Agraria de Máximo Paz.</p></div>
+      <div class="hl reveal"><h4 data-es="Idiomas" data-en="Languages">Idiomas</h4><p data-es="Español nativo, inglés intermedio (B1+) y alemán básico." data-en="Native Spanish, intermediate English (B1+) and basic German.">Español nativo, inglés intermedio (B1+) y alemán básico.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact theme t-burgundy">
+  <div class="wrap">
+    <h2 class="reveal" data-es="Trabajemos juntos" data-en="Let's work together">Trabajemos juntos</h2>
+    <p class="reveal" data-es="Estoy abierto a oportunidades, sobre todo remotas. Escribime y te respondo." data-en="I'm open to opportunities, especially remote. Drop me a line and I'll get back to you.">Estoy abierto a oportunidades, sobre todo remotas. Escribime y te respondo.</p>
+    <div class="contact-links reveal">
+      <a class="btn btn-primary" href="mailto:agustingabrielrenzi@gmail.com">Email</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/agustin-renzi-b79661373" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/AgusRenzi" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© <span id="year"></span> Agustín Gabriel Renzi · Rosario, Argentina</div></footer>
+
+<script>
+  const io=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i%4,3)*70)+'ms';io.observe(el);});
+
+  const nav=document.querySelector('nav');
+  const navIo=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){const c=getComputedStyle(x.target).backgroundColor;nav.style.background=c.replace('rgb','rgba').replace(')',',.82)');}});},{threshold:.5});
+  document.querySelectorAll('.theme').forEach(s=>navIo.observe(s));
+
+  let lang='es';const btn=document.getElementById('langBtn');
+  btn.addEventListener('click',()=>{lang=lang==='es'?'en':'es';document.documentElement.lang=lang;btn.textContent=lang==='es'?'EN':'ES';document.querySelectorAll('[data-es]').forEach(el=>{el.innerHTML=el.getAttribute(lang==='es'?'data-es':'data-en');});});
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
